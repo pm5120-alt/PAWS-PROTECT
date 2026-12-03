@@ -1,6 +1,6 @@
 # PAWS PROTECT
 
-<badge>FEATURED PROJECT #1</badge>
+**FEATURED PROJECT #1**
 
 **Learn. Prevent. Protect.**
 
