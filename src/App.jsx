@@ -109,37 +109,6 @@ const SOURCES = {
   cdcPep: "https://www.cdc.gov/rabies/hcp/clinical-care/post-exposure-prophylaxis.html",
 };
 
-const DOSE_STEPS = [
-  {
-    number: 1,
-    title: "CHECKPOINT 1 • EXPOSURE RESPONSE",
-    gameEffect: "Your fictional decay meter snaps back toward safety.",
-    fact: "Real-world first aid starts with immediate, thorough washing and flushing of the wound with soap and water.",
-    action: "Wash the wound for about 15 minutes, then seek professional care.",
-  },
-  {
-    number: 2,
-    title: "CHECKPOINT 2 • STAY ON SCHEDULE",
-    gameEffect: "The character's health meter stabilizes again.",
-    fact: "Rabies PEP works best when the recommended care is started promptly and the vaccine schedule is completed as directed.",
-    action: "Do not stop just because the wound looks better.",
-  },
-  {
-    number: 3,
-    title: "CHECKPOINT 3 • KEEP THE COURSE GOING",
-    gameEffect: "The glitch effects fade and movement becomes stable.",
-    fact: "Real vaccination schedules vary with previous vaccination, exposure category and local guidance.",
-    action: "Follow the exact schedule given by your clinician or public-health service.",
-  },
-  {
-    number: 4,
-    title: "CHECKPOINT 4 • RESCUE COMPLETE",
-    gameEffect: "GAME RESCUE: the fictional decay meter returns to normal.",
-    fact: "For some previously unvaccinated people, CDC guidance uses a four-dose vaccine series; other regimens can differ. Real PEP may also include rabies immunoglobulin when indicated.",
-    action: "Finish the course exactly as prescribed — and seek care urgently after a possible exposure.",
-  },
-];
-
 const tx = (lang, text, vars) => translate(lang || "en", text, vars);
 
 function LanguageSwitcher({ model, compact = false }) {
@@ -166,32 +135,6 @@ function StartupLanguageGate({ model }) {
         </div>
       </div>
     </div>
-  );
-}
-
-function StatPill({ label, value }) {
-  return (
-    <div className="stat-pill">
-      <span>{label}</span>
-      <strong>{value}</strong>
-    </div>
-  );
-}
-
-function TopBar({ model, onHome }) {
-  return (
-    <header className="topbar">
-      <button className="brand-button" onClick={onHome} aria-label={tx(model.language, "Go to home")}>
-        <span className="brand-mark">🐾</span>
-        <span><strong>PAWS PROTECT</strong><small>{tx(model.language, "Rabies Awareness · Learn. Prevent. Protect.")}</small></span>
-      </button>
-      <div className="topbar-tools">
-        <div className="top-stats">
-          <StatPill label="XP" value={model.state.xp} /><StatPill label={tx(model.language, "Level")} value={model.level.name} /><StatPill label={tx(model.language, "Badges")} value={`${model.state.badges.length}/8`} />
-        </div>
-        <LanguageSwitcher model={model} compact />
-      </div>
-    </header>
   );
 }
 
