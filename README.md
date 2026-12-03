@@ -7,7 +7,7 @@
 **Live demo:** https://pm5120-alt.github.io/PAWS-PROTECT/  
 **Source code:** https://github.com/pm5120-alt/PAWS-PROTECT
 
-PAWS PROTECT is a browser-based educational game created for the **Paws for Protection – Rabies Awareness Hackathon** under the topic **“Immersive Education using AR/VR and Gamification.”** The release combines an arcade care run with a judge-facing **WebXR Immersive Rescue** mode.
+PAWS PROTECT is a browser-based educational game created for the **Paws for Protection – Rabies Awareness Hackathon** under the topic **“Immersive Education using AR/VR and Gamification.”** It now presents one game only: **Immersive Rescue**, a 3D world playable with desktop controls, phone touch controls, and compatible AR/VR devices.
 
 ## Immersive XR (VR + AR) — v3.1
 
@@ -19,30 +19,17 @@ The WebXR mode is now fully playable, not just viewable. Details and test steps:
 - **Performance:** postprocessing is off in XR, shadow map 1024 (none in AR), framebuffer scale 0.85 with foveation.
 - **No headset?** An on-screen note explains what is missing; `?emulate=1` starts a built-in Quest 3 emulator.
 
-Desktop play is unchanged.
+Desktop controls: WASD to move, Shift to sprint, mouse drag or double-click to look, and E to interact. Phone controls: use the on-screen virtual joystick to move, hold the sprint button to run, and drag across the 3D world to look around. Touch prompts and choices work directly on the screen.
 
 ## Current release
 
-The project now ships as a **polished two-layer experience**: a retro 2D care game for fast onboarding, plus a 3D/WebXR rescue simulation for the main “immersive education” demonstration.
+The public game is now **one immersive 3D rescue experience**. The former 2D CARE RUN / pixel-art game has been removed from the app and its navigation. After choosing a language, players enter the 3D experience directly; there is no separate 2D game to select.
 
-### Interactive game — “PAWS PROTECT: CARE RUN”
-
-A short, arcade-style mission starts with a stylized dog-bite animation. The player then:
-
-- moves a pixel-art character around a small top-down city map;
-- finds **four care checkpoints** before a 55-second timer expires;
-- earns **+25 XP** for each unique checkpoint;
-- sees an educational fact card after each checkpoint;
-- watches a fictional “decay” meter intensify as the timer falls;
-- sees the avatar visually stabilize after a checkpoint;
-- reaches a **MISSION COMPLETE / RESCUE** ending when all four checkpoints are collected;
-- can retry the game after a timeout.
-
-The decay effect is intentionally labelled as **fictional game mechanics**. It is not a model of how rabies symptoms progress.
+The mission opens with a cinematic dog encounter and guides the player through four educational checkpoints: immediate wound care, responsible animal care, professional post-exposure care, and One Health community prevention. The in-game stability/stress effect is fictional gameplay and is not a model of rabies symptoms.
 
 ### Important medical framing
 
-The game uses **four checkpoints** because four-dose vaccine schedules exist in some clinical guidance. This is not presented as a universal prescription. Real post-exposure prophylaxis (PEP) varies according to previous vaccination, exposure category, immune status, route and local guidance.
+The mission uses **four educational checkpoints**, not a universal vaccine schedule or medical prescription. Real post-exposure prophylaxis (PEP) varies according to previous vaccination, exposure category, immune status, route and local guidance.
 
 The in-game lessons emphasize the broadly important actions supported by WHO and CDC guidance:
 
@@ -64,7 +51,7 @@ The in-game lessons emphasize the broadly important actions supported by WHO and
 - Source links to WHO and CDC
 
 
-## Immersive Rescue — judge-facing 3D/WebXR experience
+## Immersive Rescue — the 3D game
 
 The immersive mode is a real-time 3D rescue game built with React Three Fiber, Three.js and `@react-three/xr`. It is designed to look and behave like a compact game demo rather than a static 3D lesson.
 
@@ -84,7 +71,7 @@ VICTIM STABILITY RECOVERS AFTER EACH ACTION
 RESCUE SECURED. · 4 / 4 · +100 XP
 ```
 
-The desktop build supports WASD movement, Shift sprint, mouse look and click-based interactions. Compatible headsets can enter VR through WebXR, while compatible phones/headsets can attempt an AR session using surface hit testing. When XR is unavailable, the experience remains fully usable in Desktop 3D.
+The desktop build supports WASD movement, Shift sprint, mouse look and click-based interactions. On Android phones, the on-screen joystick moves the character, a hold button sprints, and dragging the 3D scene moves the camera. Compatible Android devices and browsers can enter AR through WebXR when their browser and AR services support it; compatible headsets can enter VR. Standard touch gameplay remains available without a headset.
 
 The dog encounter uses an animated GLB with fallback procedural geometry so the mission still has a playable path if a remote asset cannot be loaded. The world adds low-poly city, vegetation and ambulance assets as visual dressing, while the medical stations and rescue logic are authored specifically for PAWS PROTECT.
 
@@ -113,11 +100,13 @@ npm run build
 ## Suggested judge flow
 
 ```text
-HOME
+OPEN WEBSITE
   ↓
-PLAY INTERACTIVE GAME
+SELECT LANGUAGE
   ↓
-BITE ANIMATION
+ENTER THE 3D IMMERSIVE WORLD
+  ↓
+CINEMATIC DOG ENCOUNTER
   ↓
 COLLECT 4 CHECKPOINTS
   ↓
@@ -155,10 +144,9 @@ The current prototype no longer ships or runs the earlier marker-based AR runtim
 
 ## Immersive Experience (WebXR)
 
-PAWS PROTECT now includes an optional `Immersive Rescue` 3D learning mode built with React Three Fiber and `@react-three/xr`. The experience supports desktop interaction and, when a compatible secure-origin WebXR environment is available, VR and AR session entry. The immersive architecture was informed by Meta Quest's `webxr-first-steps-react` reference project; required MIT attribution is retained under `third_party/meta-webxr-first-steps/` and in `THIRD_PARTY_NOTICES.md`.
+PAWS PROTECT is built around the `Immersive Rescue` 3D game using React Three Fiber and `@react-three/xr`. Desktop and phone touch controls work in the browser; VR and AR sessions are available where a compatible secure-origin WebXR environment and supported device are present. The immersive architecture was informed by Meta Quest's `webxr-first-steps-react` reference project; required MIT attribution is retained under `third_party/meta-webxr-first-steps/` and in `THIRD_PARTY_NOTICES.md`.
 
-#
-## Immersive Rescue — judge-facing 3D/WebXR experience
+## Immersive Rescue — the 3D game details
 
 The immersive mode is a real-time 3D rescue game built with React Three Fiber, Three.js and `@react-three/xr`. It is designed to look and behave like a compact game demo rather than a static 3D lesson.
 
@@ -178,7 +166,7 @@ VICTIM STABILITY RECOVERS AFTER EACH ACTION
 RESCUE SECURED. · 4 / 4 · +100 XP
 ```
 
-The desktop build supports WASD movement, Shift sprint, mouse look and click-based interactions. Compatible headsets can enter VR through WebXR, while compatible phones/headsets can attempt an AR session using surface hit testing. When XR is unavailable, the experience remains fully usable in Desktop 3D.
+The desktop build supports WASD movement, Shift sprint, mouse look and click-based interactions. On Android phones, the on-screen joystick moves the character, a hold button sprints, and dragging the 3D scene moves the camera. Compatible Android devices and browsers can enter AR through WebXR when their browser and AR services support it; compatible headsets can enter VR. Standard touch gameplay remains available without a headset.
 
 The dog encounter uses an animated GLB with fallback procedural geometry so the mission still has a playable path if a remote asset cannot be loaded. The world adds low-poly city, vegetation and ambulance assets as visual dressing, while the medical stations and rescue logic are authored specifically for PAWS PROTECT.
 
@@ -197,7 +185,7 @@ npm run dev
 
 WebXR immersive sessions generally require a secure context. For local development, the project keeps normal `npm run dev` on HTTP for a simple laptop demo. For headset/phone testing, run the project from an HTTPS deployment or enable Vite's basic SSL option in a controlled development environment. The app always provides a Desktop 3D fallback when WebXR is unavailable.
 
-The immersive flow is designed around four educational checkpoints: immediate wound-care action, animal vaccination / responsible care, healthcare / PEP follow-up, and One Health community prevention.
+The immersive flow is designed around four educational checkpoints: immediate wound-care action, animal vaccination / responsible care, healthcare / PEP follow-up, and One Health community prevention. Mobile-browser play uses the virtual joystick and touch-drag camera controls; AR placement is an optional device capability, not a requirement for playing.
 
 
 ## Live demo
