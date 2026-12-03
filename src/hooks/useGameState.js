@@ -15,8 +15,8 @@ const BADGES = [
   { id: "safety-smart", name: "Safety Smart", icon: "🩺", test: (s) => s.completedMissions.includes("bite") },
   { id: "prevention-hero", name: "Prevention Hero", icon: "💉", test: (s) => s.completedLearning.includes(2) },
   { id: "myth-buster", name: "Myth Buster", icon: "🧠", test: (s) => s.completedMissions.includes("myth") },
-  { id: "dose-runner", name: "Dose Runner", icon: "🎮", test: (s) => s.gameDoses.length >= 4 },
-  { id: "rabies-guardian", name: "Rabies Guardian", icon: "🏆", test: (s) => s.quizCompleted && s.completedLearning.length === 5 && s.completedMissions.length >= 3 && s.gameCompleted },
+  { id: "dose-runner", name: "Checkpoint Runner", icon: "🥽", test: (s) => s.immersiveCheckpoints.length >= 4 },
+  { id: "rabies-guardian", name: "Rabies Guardian", icon: "🏆", test: (s) => s.quizCompleted && s.completedLearning.length === 5 && s.completedMissions.length >= 3 && s.immersiveCompleted },
   { id: "immersive-guardian", name: "Immersive Guardian", icon: "🥽", test: (s) => s.immersiveCompleted || s.immersiveCheckpoints.length >= 4 },
 ];
 
