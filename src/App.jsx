@@ -219,7 +219,7 @@ function Learn({ model }) {
 
   return (
     <div className="content-page narrow">
-      <PageHeading eyebrow={tx(lang, "LEARN")} title={tx(lang, "Rabies, in five quick cards.")} copy={tx(lang, "Short facts before the game and missions. Complete each card to earn XP.")} />
+      <PageHeading eyebrow={tx(lang, "LEARN")} title={tx(lang, "Rabies, in five quick cards.")} copy={tx(lang, "Short facts before the immersive rescue and missions. Complete each card to earn XP.")} />
       <div className="lesson-shell">
         <div className="lesson-index"><span>{index + 1} / {LEARNING.length}</span><span>+20 XP</span></div>
         <div className="lesson-icon">{item.icon}</div>
@@ -231,7 +231,7 @@ function Learn({ model }) {
           {!done && <button className="primary-btn" onClick={() => model.completeLearning(index)}>{tx(lang, "Complete")} +20 XP</button>}
           {index < LEARNING.length - 1
             ? <button className="secondary-btn" onClick={() => setIndex(index + 1)}>{tx(lang, "Next →")}</button>
-            : <button className="secondary-btn" onClick={() => model.setPhase("immersive")}>{tx(lang, "Play Game →")}</button>}
+            : <button className="secondary-btn" onClick={() => model.setPhase("immersive")}>{tx(lang, "Enter 3D Rescue →")}</button>}
         </div>
       </div>
     </div>
@@ -352,7 +352,6 @@ function Progress({ model }) {
         <div className="big-stat"><span>{tx(lang, "Current level")}</span><strong>{model.level.name}</strong><div className="progress-track"><span style={{ width: `${progress}%` }} /></div><small>{next ? `${model.state.xp} / ${next} XP` : `${model.state.xp} XP`}</small></div>
         <div className="big-stat"><span>{tx(lang, "Learning")}</span><strong>{model.state.completedLearning.length} / {LEARNING.length}</strong><small>{tx(lang, "Cards completed")}</small></div>
         <div className="big-stat"><span>{tx(lang, "Missions")}</span><strong>{model.state.completedMissions.length} / {SCENARIOS.length}</strong><small>{tx(lang, "Scenarios completed")}</small></div>
-        <div className="big-stat"><span>{tx(lang, "Game")}</span><strong>{model.state.gameCompleted ? tx(lang, "Rescued") : `${model.state.gameDoses.length}/4`}</strong><small>{model.state.gameBestTime ? tx(lang, "{value}s best time", { value: model.state.gameBestTime }) : tx(lang, "Four checkpoints")}</small></div>
         <div className="big-stat"><span>{tx(lang, "Immersive")}</span><strong>{model.state.immersiveCompleted ? tx(lang, "Complete") : `${model.state.immersiveCheckpoints.length}/4`}</strong><small>{model.state.immersiveBestTime ? tx(lang, "{value}s saved", { value: model.state.immersiveBestTime }) : tx(lang, "WebXR checkpoints")}</small></div>
       </div>
       <div className="panel">
@@ -380,7 +379,7 @@ function OneHealth({ model }) {
         <h3>{tx(lang, "Why One Health?")}</h3>
         <p>{tx(lang, "Rabies prevention becomes stronger when human health, veterinary care, animal vaccination and community awareness work together.")}</p>
       </div>
-      <div className="lesson-actions"><button className="ghost-btn" onClick={() => model.setPhase("home")}>{tx(lang, "Back Home")}</button><button className="primary-btn" onClick={() => model.setPhase("immersive")}>{tx(lang, "Play Care Run →")}</button></div>
+      <div className="lesson-actions"><button className="ghost-btn" onClick={() => model.setPhase("home")}>{tx(lang, "Back Home")}</button><button className="primary-btn" onClick={() => model.setPhase("immersive")}>{tx(lang, "Enter 3D Rescue →")}</button></div>
     </div>
   );
 }
@@ -390,7 +389,7 @@ function About({ model }) {
   return (
     <div className="content-page two-col">
       <div>
-        <PageHeading eyebrow={tx(lang, "ABOUT")} title={tx(lang, "Built for Paws for Protection.")} copy={tx(lang, "A focused second-year student prototype combining education, a retro interactive game, decisions and gamification.")} />
+        <PageHeading eyebrow={tx(lang, "ABOUT")} title={tx(lang, "Built for Paws for Protection.")} copy={tx(lang, "A student-built rabies-awareness prototype combining education, decision-making and an immersive 3D/WebXR rescue experience.")} />
         <div className="about-card">
           <h3>Team Pawsentinals</h3>
           <p>Argha Atta · Sarhan Sheriff · Priyanshu Mishra</p>
