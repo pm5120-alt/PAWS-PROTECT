@@ -378,7 +378,6 @@ export default function App() {
 
   return (
     <div className="app-container">
-      {!isImmersive && <TopBar model={model} onHome={() => model.setPhase("home")} />}
       <main>{renderPhase()}</main>
 
       {!isImmersive && (
