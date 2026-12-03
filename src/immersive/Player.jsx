@@ -52,7 +52,7 @@ export function Player({ game, enabled, lock, wound, bandage, flushing, onIntera
       keys.current[key] = false;
       if (key === 'e') game.current.holdE = false;
     };
-    const blur = () => { keys.current = {}; game.current.holdE = false; };
+    const blur = () => { keys.current = {}; game.current.holdE = false; touchLook.current = null; if (input?.current) { input.current.x = 0; input.current.z = 0; input.current.sprint = false; } };
     const lockChange = () => { locked.current = document.pointerLockElement === gl.domElement; };
     const move = (e) => {
       const drag = e.buttons & 1;
@@ -106,7 +106,7 @@ export function Player({ game, enabled, lock, wound, bandage, flushing, onIntera
       window.removeEventListener('pointercancel', touchUp);
       touchLook.current = null;
     };
-  }, [enabled, game, gl.domElement, mode, onInteract]);
+  }, [enabled, game, gl.domElement, input, mode, onInteract]);
 
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.05);
