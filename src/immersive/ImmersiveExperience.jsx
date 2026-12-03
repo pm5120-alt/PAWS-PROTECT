@@ -593,7 +593,7 @@ export default function ImmersiveExperience({ model, onExit }) {
         </header>
 
         {xrNote && !xrMode && <div className="xr-note">{xrNote}</div>}
-        {stage === 'mission' && !xrMode && <MobileControls input={mobileInput} />}
+        {stage === 'mission' && !xrMode && !challenge && !factStation && !flush && <MobileControls input={mobileInput} />}
         {xrMode === 'immersive-ar' && (
           <div className="ar-toolbar">
             <button onClick={() => arScale(1 / 1.3)}>{tx("SIZE −")}</button>
