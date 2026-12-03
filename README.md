@@ -1,6 +1,11 @@
 # PAWS PROTECT
 
+<badge>FEATURED PROJECT #1</badge>
+
 **Learn. Prevent. Protect.**
+
+**Live demo:** https://pm5120-alt.github.io/PAWS-PROTECT/  
+**Source code:** https://github.com/pm5120-alt/PAWS-PROTECT
 
 PAWS PROTECT is a browser-based educational game created for the **Paws for Protection – Rabies Awareness Hackathon** under the topic **“Immersive Education using AR/VR and Gamification.”** The release combines an arcade care run with a judge-facing **WebXR Immersive Rescue** mode.
 
