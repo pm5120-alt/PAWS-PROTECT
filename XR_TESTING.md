@@ -14,6 +14,21 @@ Controls in VR (Quest-style controllers or hands)
 
 AR (table view): move the phone until a ring appears, **tap** to place the miniature town. Use SIZE -/+ , ROTATE, RE-PLACE (on-screen buttons and 3D buttons). **Tap the glowing station** and your character runs there and opens its challenge.
 
+## Phone browser controls (no headset required)
+
+Open the live site in Android Chrome and enter the 3D mission. You do **not** need to start an AR session to play on a phone.
+
+| Action | Phone input |
+|---|---|
+| Move | Drag the left virtual joystick |
+| Sprint | Hold **HOLD TO SPRINT** on the right |
+| Look around | Drag across the 3D world with a finger |
+| Interact | Tap the on-screen action prompt or a glowing station |
+| Choose an answer / continue | Tap the on-screen card buttons |
+| Flush the wound | Press and hold **HOLD TO RUN WATER** |
+
+The touch controls appear during free movement and disappear while a quiz, fact card, or hold-to-flush panel is active. If the joystick does not appear, use a current mobile browser and reload the page. AR remains optional and requires a compatible Android ARCore device/browser and a secure HTTPS origin.
+
 ## 1. Desktop Chrome with the Meta Immersive Web Emulator
 1. Install "Immersive Web Emulator" (Meta) from the Chrome Web Store.
 2. `npm install` then `npm run dev`, open `http://localhost:5173` (localhost counts as secure).
