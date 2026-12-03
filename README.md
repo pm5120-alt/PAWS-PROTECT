@@ -193,10 +193,3 @@ npm run dev
 WebXR immersive sessions generally require a secure context. For local development, the project keeps normal `npm run dev` on HTTP for a simple laptop demo. For headset/phone testing, run the project from an HTTPS deployment or enable Vite's basic SSL option in a controlled development environment. The app always provides a Desktop 3D fallback when WebXR is unavailable.
 
 The immersive flow is designed around four educational checkpoints: immediate wound-care action, animal vaccination / responsible care, healthcare / PEP follow-up, and One Health community prevention.
-
-
-## Live demo
-
-[Play PAWS PROTECT](https://pm5120-alt.github.io/PAWS-PROTECT/) — multilingual rabies-awareness experience with an interactive 3D/WebXR mode. This is an educational prototype; use the desktop experience or supported headset/browser for XR. 
-
-The GitHub Pages workflow builds the app from this repository on every push to main. 
