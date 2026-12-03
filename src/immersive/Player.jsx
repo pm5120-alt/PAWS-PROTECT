@@ -25,7 +25,7 @@ export function dampAngle(current, target, lambda, dt) {
  * The bitten person you control. Movement, camera and the visible deterioration
  * (slower pace, sway, hunching, stumbles, sitting down) all live here.
  */
-export function Player({ game, enabled, lock, wound, bandage, flushing, onInteract }) {
+export function Player({ game, enabled, lock, wound, bandage, flushing, onInteract, input = null }) {
   const { camera, gl } = useThree();
   const mode = useXR((state) => state.mode);
   const root = useRef(null);
@@ -37,6 +37,7 @@ export function Player({ game, enabled, lock, wound, bandage, flushing, onIntera
   const [anim, setAnim] = useState('idle');
   const [animSpeed, setAnimSpeed] = useState(1);
   const locked = useRef(false);
+  const touchLook = useRef(null);
 
   useEffect(() => {
     const down = (e) => {
@@ -63,12 +64,35 @@ export function Player({ game, enabled, lock, wound, bandage, flushing, onIntera
       if (!enabled || mode || document.pointerLockElement === gl.domElement) return;
       gl.domElement.requestPointerLock?.()?.catch?.(() => {});
     };
+    const touchDown = (e) => {
+      if (!enabled || mode || e.pointerType !== 'touch') return;
+      touchLook.current = { id: e.pointerId, x: e.clientX, y: e.clientY, active: false };
+    };
+    const touchMove = (e) => {
+      const look = touchLook.current;
+      if (!look || look.id !== e.pointerId || !enabled || mode) return;
+      const dx = e.clientX - look.x;
+      const dy = e.clientY - look.y;
+      look.x = e.clientX;
+      look.y = e.clientY;
+      if (!look.active && Math.hypot(dx, dy) < 3) return;
+      look.active = true;
+      cam.current.yaw -= dx * 0.006;
+      cam.current.pitch = MathUtils.clamp(cam.current.pitch + dy * 0.004, -0.12, 0.82);
+    };
+    const touchUp = (e) => {
+      if (touchLook.current?.id === e.pointerId) touchLook.current = null;
+    };
     window.addEventListener('keydown', down);
     window.addEventListener('keyup', up);
     window.addEventListener('blur', blur);
     document.addEventListener('pointerlockchange', lockChange);
     document.addEventListener('mousemove', move);
     gl.domElement.addEventListener('dblclick', click);
+    gl.domElement.addEventListener('pointerdown', touchDown);
+    window.addEventListener('pointermove', touchMove);
+    window.addEventListener('pointerup', touchUp);
+    window.addEventListener('pointercancel', touchUp);
     return () => {
       window.removeEventListener('keydown', down);
       window.removeEventListener('keyup', up);
@@ -76,6 +100,11 @@ export function Player({ game, enabled, lock, wound, bandage, flushing, onIntera
       document.removeEventListener('pointerlockchange', lockChange);
       document.removeEventListener('mousemove', move);
       gl.domElement.removeEventListener('dblclick', click);
+      gl.domElement.removeEventListener('pointerdown', touchDown);
+      window.removeEventListener('pointermove', touchMove);
+      window.removeEventListener('pointerup', touchUp);
+      window.removeEventListener('pointercancel', touchUp);
+      touchLook.current = null;
     };
   }, [enabled, game, gl.domElement, mode, onInteract]);
 
@@ -143,8 +172,8 @@ export function Player({ game, enabled, lock, wound, bandage, flushing, onIntera
         m.stumble -= dt;
         nextAnim = 'crouch';
       } else if (enabled) {
-        let mx = (k.d || k.arrowright ? 1 : 0) - (k.a || k.arrowleft ? 1 : 0);
-        let mz = (k.s || k.arrowdown ? 1 : 0) - (k.w || k.arrowup ? 1 : 0);
+        let mx = (k.d || k.arrowright ? 1 : 0) - (k.a || k.arrowleft ? 1 : 0) + (input?.current?.x || 0);
+        let mz = (k.s || k.arrowdown ? 1 : 0) - (k.w || k.arrowup ? 1 : 0) + (input?.current?.z || 0);
         const len = Math.hypot(mx, mz);
         if (len > 0) {
           mx /= len; mz /= len;
@@ -158,7 +187,7 @@ export function Player({ game, enabled, lock, wound, bandage, flushing, onIntera
           const rx = dx * cw + dz * sw;
           const rz = -dx * sw + dz * cw;
           dx = rx; dz = rz;
-          const sprint = k.shift && cond < 68;
+          const sprint = Boolean(k.shift || input?.current?.sprint) && cond < 68;
           speedNow = (sprint ? 5.7 : 3.6) * (1 - 0.46 * f);
           g.pos.x += dx * speedNow * dt;
           g.pos.z += dz * speedNow * dt;
