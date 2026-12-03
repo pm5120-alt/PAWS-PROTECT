@@ -42,7 +42,7 @@ export function levelForXp(xp, language = "en") {
 
 export default function useGameState() {
   const [state, setState] = useState(loadState);
-  const [phase, setPhase] = useState("home");
+  const [phase, setPhase] = useState("immersive");
   const [toast, setToast] = useState(null);
   const [language, setLanguageState] = useState(readInitialLanguage);
 
