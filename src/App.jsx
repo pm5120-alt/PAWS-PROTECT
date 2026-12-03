@@ -111,16 +111,6 @@ const SOURCES = {
 
 const tx = (lang, text, vars) => translate(lang || "en", text, vars);
 
-function LanguageSwitcher({ model, compact = false }) {
-  return (
-    <label className={`language-switcher ${compact ? "compact" : ""}`}>
-      <span>{tx(model.language, "Language")}</span>
-      <select value={model.language || "en"} onChange={(event) => model.setLanguage(event.target.value)} aria-label={tx(model.language, "Language")}>
-        {LANGUAGES.map((item) => <option key={item.code} value={item.code}>{item.name}</option>)}
-      </select>
-    </label>
-  );
-}
 
 function StartupLanguageGate({ model }) {
   return (
