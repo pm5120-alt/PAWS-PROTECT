@@ -14,6 +14,7 @@ import { Effects } from './Effects.jsx';
 import { ARPlacer, ARWorld, XRPanels, XRRig } from './xr/XRKit.jsx';
 import { pulse } from './xr/xrUtil.js';
 import { Player } from './Player.jsx';
+import MobileControls from './MobileControls.jsx';
 import { sfx, setMuted, unlock } from './sfx.js';
 import { LANGUAGES, localizeDeep, translate } from '../i18n.js';
 import { Stations, preloadStations } from './Stations.jsx';
@@ -192,6 +193,7 @@ export default function ImmersiveExperience({ model, onExit }) {
   const fx = useRef({ flash: 0, ca: 0, sat: 0, warm: 0 });
   const stateRef = useRef({});
   const holdBtn = useRef(false);
+  const mobileInput = useRef({ x: 0, z: 0, sprint: false });
   const startedAt = useRef(performance.now());
   const flushRef = useRef(null);
 
@@ -541,6 +543,7 @@ export default function ImmersiveExperience({ model, onExit }) {
                   bandage={bandaged}
                   flushing={Boolean(flush?.holding)}
                   onInteract={onInteract}
+                  input={mobileInput}
                 />
               )}
               {(stage === 'complete' || stage === 'failed') && (
@@ -590,6 +593,7 @@ export default function ImmersiveExperience({ model, onExit }) {
         </header>
 
         {xrNote && !xrMode && <div className="xr-note">{xrNote}</div>}
+        {stage === 'mission' && !xrMode && <MobileControls input={mobileInput} />}
         {xrMode === 'immersive-ar' && (
           <div className="ar-toolbar">
             <button onClick={() => arScale(1 / 1.3)}>{tx("SIZE −")}</button>
@@ -643,9 +647,10 @@ export default function ImmersiveExperience({ model, onExit }) {
                 <div className="flush-bar"><i style={{ width: `${Math.round(flush.progress * 100)}%` }} /></div>
                 <button
                   className="flush-hold"
-                  onPointerDown={() => { holdBtn.current = true; }}
+                  onPointerDown={(event) => { event.preventDefault(); event.currentTarget.setPointerCapture?.(event.pointerId); holdBtn.current = true; }}
                   onPointerUp={() => { holdBtn.current = false; }}
-                  onPointerLeave={() => { holdBtn.current = false; }}
+                  onPointerCancel={() => { holdBtn.current = false; }}
+                  onLostPointerCapture={() => { holdBtn.current = false; }}
                 >
                   {tx("HOLD")} <kbd>E</kbd> {tx("TO RUN WATER").toUpperCase()}
                 </button>
